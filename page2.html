@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>اعتذار لنينو</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* ضبط الصورة لتملأ الشاشة بالكامل */
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: black; 
+            overflow: hidden; 
+            font-family: 'Amiri', serif; 
+        }
+
+        .image-wrapper { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100vw; 
+            height: 100vh; 
+            z-index: 1;
+        }
+
+        #mainImg { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; /* تجعل الصورة تمتد لتملأ الشاشة */
+            filter: brightness(0.6); /* تعتيم بسيط لتظهر الكلمات والقلوب */
+        }
+
+        /* تنسيق نص الاعتذار */
+        #sorryText { 
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%) scale(0.5); 
+            font-size: 3rem; /* حجم مناسب للجوال والكمبيوتر */
+            color: white; 
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.8), 2px 2px 10px rgba(0,0,0,1); 
+            z-index: 200; 
+            white-space: nowrap; 
+            opacity: 0;
+            transition: all 1.5s ease-in-out; /* أنيميشن ناعم */
+        }
+
+        /* أنيميشن الظهور (يشبه الصفحة الأولى) */
+        .show-sorry { 
+            opacity: 1 !important; 
+            transform: translate(-50%, -50%) scale(1) !important; 
+        }
+
+        /* حاوية القلوب */
+        #bubbleContainer { 
+            position: absolute; 
+            bottom: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            pointer-events: none; 
+            z-index: 150; 
+        }
+
+        .small-heart { 
+            position: absolute; 
+            color: #ff4d6d; 
+            font-size: 25px; 
+            bottom: -50px;
+            animation: floatUp 5s linear forwards; 
+        }
+
+        /* أنيميشن طيران القلوب للأعلى تماماً */
+        @keyframes floatUp { 
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } 
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop><source src="my-song.mp3" type="audio/mpeg"></audio>
+
+    <div class="image-wrapper">
+        <img src="nino.png" alt="صورة نينو" id="mainImg">
+        <div id="sorryText">انا اسف ي روحي</div>
+        <div id="bubbleContainer"></div>
+    </div>
+
+    <script>
+        // تشغيل الموسيقى عند النقر
+        window.addEventListener('click', () => { 
+            const music = document.getElementById('bgMusic');
+            if(music) music.play(); 
+        }, {once: true});
+
+        // ظهور القلوب بعد ثانيتين (2000ms)
+        setTimeout(() => {
+            setInterval(() => {
+                const h = document.createElement('div');
+                h.innerHTML = '❤️';
+                h.className = 'small-heart';
+                // القلوب تظهر من أسفل الشاشة بعرض عشوائي
+                h.style.left = Math.random() * 100 + 'vw';
+                h.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                document.getElementById('bubbleContainer').appendChild(h);
+                // إزالة العنصر بعد انتهاء الأنميشن لتوفير الذاكرة
+                setTimeout(() => h.remove(), 5000);
+            }, 150); // سرعة تولد القلوب
+        }, 2000);
+
+        // ظهور كلمة "انا اسف ي روحي" بعد 3 ثواني (3000ms)
+        setTimeout(() => {
+            const sorry = document.getElementById('sorryText');
+            sorry.classList.add('show-sorry');
+        }, 3000);
+    </script>
+</body>
+</html>
